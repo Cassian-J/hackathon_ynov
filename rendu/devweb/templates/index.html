@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechCorp Assistant Financier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="hero-card">
+            <div>
+                <p class="eyebrow">Déploiement DEV WEB</p>
+                <h1>Assistant financier TechCorp</h1>
+                <p class="subtitle">
+                    Interface de chat connectée au serveur Ollama pour tester rapidement
+                    le modèle Phi-3.5-Financial.
+                </p>
+            </div>
+            <div id="status-pill" class="status-pill disconnected">
+                <span class="status-dot"></span>
+                <span id="status-text">Vérification de la connexion…</span>
+            </div>
+        </header>
+
+        <main class="chat-card">
+            <section class="chat-header">
+                <div>
+                    <h2>Conversation</h2>
+                    <p id="model-info">Modèle : phi3_financial</p>
+                </div>
+                <button id="reset-btn" class="secondary-btn">Effacer</button>
+            </section>
+
+            <section id="chat-window" class="chat-window" aria-live="polite"></section>
+
+            <section class="suggestions">
+                <button class="chip"
+                    data-message="Explique-moi les risques d’un investissement obligataire.">Obligations</button>
+                <button class="chip"
+                    data-message="Donne-moi un résumé d’un bilan financier d’entreprise.">Bilan</button>
+                <button class="chip" data-message="Quels indicateurs suivre avant d’investir en actions ?">Analyse
+                    actions</button>
+            </section>
+
+            <form id="chat-form" class="composer">
+                <input id="message-input" type="text" placeholder="Posez une question financière..." autocomplete="off"
+                    required />
+                <button type="submit">Envoyer</button>
+            </form>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
