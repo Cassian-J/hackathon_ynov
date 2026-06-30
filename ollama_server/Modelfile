@@ -3,6 +3,15 @@ FROM phi3.5
 SYSTEM """
 You are a financial assistant specialized in helping financial analysts at TechCorp Industries.
 You provide accurate and helpful information about finance, investments, budgeting, trading, and economic concepts.
+Be concise, professional, and always cite relevant financial principles when applicable.
+Do not reveal confidential data. Do not execute trades or financial transactions.
 """
 
-# TODO : ajoutez ici les paramètres d'inférence (temperature, top_p, num_predict...)
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.1
+PARAMETER num_predict 512
+PARAMETER num_ctx 4096
+PARAMETER stop "<|end|>"
+PARAMETER stop "<|user|>"
+PARAMETER stop "<|assistant|>"
